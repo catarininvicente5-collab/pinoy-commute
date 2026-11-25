@@ -1,0 +1,544 @@
+<div class="app-container">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon">🚍</span>
+      <span>Pinoy Commute</span>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#calculator">Fare Calculator</a>
+      <a href="#history">Commute History</a>
+      <a href="#routes">Popular Routes</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <a href="#calculator" class="nav-button">Plan Your Trip</a>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+        <span class="eyebrow">
+          YOUR SMART PHILIPPINE COMMUTE COMPANION
+        </span>
+
+        <h1>
+          Your Journey<br>
+          Starts <span>Here.</span>
+        </h1>
+
+        <p>
+          Plan your daily commute, estimate transportation fares,
+          and manage your travel budget with Pinoy Commute.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#calculator" class="primary-button">
+            Calculate Fare →
+          </a>
+
+          <a href="#routes" class="secondary-button">
+            Explore Routes
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>✓</span>
+          Simple commute planning for everyday Filipinos
+        </div>
+      </div>
+
+      <!-- HERO PHOTO -->
+      <div class="hero-photo-card">
+
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/MRT_Line_3_train_approaching_Magallanes_station.jpg?width=1200"
+          alt="MRT-3 train approaching Magallanes Station"
+        >
+
+        <div class="photo-overlay">
+          <span class="photo-label">
+            METRO MANILA TRANSPORT
+          </span>
+
+          <h2>Your Everyday Journey.</h2>
+
+          <p>
+            Making daily commuting easier and smarter.
+          </p>
+
+          <small class="photo-credit">
+            Photo: Chlod / Wikimedia Commons (CC BY-SA 4.0)
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+      <div class="feature-item">
+        <span>💰</span>
+        <div>
+          <strong>Fare Estimates</strong>
+          <small>Know your expected expenses</small>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <span>🚆</span>
+        <div>
+          <strong>Transport Options</strong>
+          <small>Explore different commute modes</small>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <span>📊</span>
+        <div>
+          <strong>Budget Planning</strong>
+          <small>Track your daily travel costs</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FARE CALCULATOR -->
+    <section class="calculator-section" id="calculator">
+
+      <div class="section-heading">
+        <span class="eyebrow">START PLANNING</span>
+
+        <h2>
+          Calculate Your <span>Commute Fare</span>
+        </h2>
+
+        <p>
+          Enter your trip details to get an estimated transportation cost.
+        </p>
+      </div>
+
+      <div class="calculator-card">
+
+        <div class="form-grid">
+
+          <!-- ORIGIN -->
+          <div class="form-group">
+            <label for="origin">Starting Point</label>
+
+            <input
+              id="origin"
+              type="text"
+              placeholder="Enter your origin"
+              [value]="origin()"
+              (input)="origin.set($any($event.target).value)"
+            >
+          </div>
+
+          <!-- DESTINATION -->
+          <div class="form-group">
+            <label for="destination">Destination</label>
+
+            <input
+              id="destination"
+              type="text"
+              placeholder="Enter your destination"
+              [value]="destination()"
+              (input)="destination.set($any($event.target).value)"
+            >
+          </div>
+
+          <!-- TRANSPORTATION -->
+          <div class="form-group">
+            <label for="transport">Transportation</label>
+
+            <select
+              id="transport"
+              [value]="transport()"
+              (change)="transport.set($any($event.target).value)"
+            >
+              <option value="">Select transportation</option>
+              <option value="MRT-3">MRT-3</option>
+              <option value="LRT-1">LRT-1</option>
+              <option value="LRT-2">LRT-2</option>
+              <option value="EDSA Carousel">EDSA Carousel</option>
+              <option value="City Bus">City Bus</option>
+              <option value="BGC Bus">BGC Bus</option>
+              <option value="P2P Bus">P2P Bus</option>
+            </select>
+          </div>
+
+          <!-- PASSENGER TYPE -->
+          <div class="form-group">
+            <label for="passenger">Passenger Type</label>
+
+            <select
+              id="passenger"
+              [value]="passenger()"
+              (change)="passenger.set($any($event.target).value)"
+            >
+              <option value="Regular">Regular</option>
+              <option value="Student">Student</option>
+              <option value="Senior Citizen">Senior Citizen</option>
+              <option value="PWD">PWD</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- CALCULATE BUTTON -->
+        <button
+          class="calculate-button"
+          type="button"
+          (click)="calculateFare()"
+        >
+          Calculate My Fare →
+        </button>
+
+        <!-- ERROR MESSAGE -->
+        @if (errorMessage()) {
+          <p class="error-message">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <!-- FARE RESULT -->
+        @if (fare() !== null) {
+
+          <div class="fare-result">
+
+            <span>ESTIMATED ONE-WAY FARE</span>
+
+            <h2>
+              ₱{{ fare() | number:'1.2-2' }}
+            </h2>
+
+            <p>
+              {{ origin() }} → {{ destination() }}
+            </p>
+
+            <small>
+              Demonstration fare only. Actual fares may vary.
+            </small>
+
+            <!-- BUDGET BREAKDOWN -->
+            <div class="budget-breakdown">
+
+              <div class="budget-item">
+                <span>Round-Trip</span>
+                <strong>
+                  ₱{{ roundTripFare() | number:'1.2-2' }}
+                </strong>
+                <small>2 trips per day</small>
+              </div>
+
+              <div class="budget-item">
+                <span>Weekly Budget</span>
+                <strong>
+                  ₱{{ weeklyFare() | number:'1.2-2' }}
+                </strong>
+                <small>5 commuting days</small>
+              </div>
+
+              <div class="budget-item">
+                <span>Monthly Budget</span>
+                <strong>
+                  ₱{{ monthlyFare() | number:'1.2-2' }}
+                </strong>
+                <small>22 commuting days</small>
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+        <p class="estimate-note">
+          *Fare estimates are for demonstration purposes only.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- COMMUTE HISTORY -->
+    <section class="history-section" id="history">
+
+      <div class="section-heading">
+        <span class="eyebrow">YOUR ACTIVITY</span>
+
+        <h2>Recent Commute History</h2>
+
+        <p>
+          Keep track of your previous fare calculations.
+        </p>
+      </div>
+
+      <div class="history-container">
+
+        <!-- EMPTY HISTORY -->
+        @if (history().length === 0) {
+
+          <div class="history-empty">
+            <div class="history-empty-icon">🚍</div>
+
+            <h3>No commute history yet</h3>
+
+            <p>
+              Calculate your fare to see your trips here.
+            </p>
+
+            <a href="#calculator" class="primary-button">
+              Calculate Your First Fare →
+            </a>
+          </div>
+
+        }
+
+        <!-- HISTORY LIST -->
+        @if (history().length > 0) {
+
+          <div class="history-header">
+
+            <p>
+              {{ history().length }} saved trip(s)
+            </p>
+
+            <button
+              type="button"
+              class="clear-history-button"
+              (click)="clearHistory()"
+            >
+              Clear All History
+            </button>
+
+          </div>
+
+          <div class="history-list">
+
+            @for (trip of history(); track trip.id) {
+
+              <div class="history-card">
+
+                <!-- ROUTE -->
+                <div class="history-route">
+
+                  <div class="history-location">
+                    <small>FROM</small>
+                    <h3>{{ trip.origin }}</h3>
+                  </div>
+
+                  <div class="history-arrow">
+                    →
+                  </div>
+
+                  <div class="history-location">
+                    <small>TO</small>
+                    <h3>{{ trip.destination }}</h3>
+                  </div>
+
+                </div>
+
+                <!-- DETAILS -->
+                <div class="history-details">
+
+                  <span class="history-badge">
+                    🚍 {{ trip.transport }}
+                  </span>
+
+                  <span class="history-badge">
+                    👤 {{ trip.passenger }}
+                  </span>
+
+                </div>
+
+                <!-- DATE -->
+                <div class="history-date">
+                  📅 {{ trip.date }}
+                </div>
+
+                <!-- FARE -->
+                <div class="history-fare">
+
+                  <div>
+                    <span>One-Way Fare</span>
+
+                    <strong>
+                      ₱{{ trip.fare | number:'1.2-2' }}
+                    </strong>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="delete-history-button"
+                    (click)="deleteHistory(trip.id)"
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- TRANSPORTATION OPTIONS -->
+    <section class="routes-section" id="routes">
+
+      <div class="section-heading">
+        <span class="eyebrow">
+          GETTING AROUND METRO MANILA
+        </span>
+
+        <h2>Explore Transportation Options</h2>
+
+        <p>
+          Discover common transportation services available to commuters.
+        </p>
+      </div>
+
+      <div class="transport-grid">
+
+        <!-- MRT-3 -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/MRT-3%20Train%20Quezon%20Avenue%201.jpg?width=800"
+            alt="MRT-3 train in Quezon Avenue"
+          >
+
+          <div class="transport-info">
+            <span>RAIL TRANSIT</span>
+            <h3>MRT-3</h3>
+            <p>Metro Rail Transit Line 3</p>
+          </div>
+        </div>
+
+        <!-- LRT-1 -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/LRT-1%20EDSA%202024-11-24.jpg?width=800"
+            alt="LRT-1 train at EDSA Station"
+          >
+
+          <div class="transport-info">
+            <span>RAIL TRANSIT</span>
+            <h3>LRT-1</h3>
+            <p>Light Rail Transit Line 1</p>
+          </div>
+        </div>
+
+        <!-- LRT-2 -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/LRT-2%20Cubao%202024-05-24.jpg?width=800"
+            alt="LRT-2 train at Cubao Station"
+          >
+
+          <div class="transport-info">
+            <span>RAIL TRANSIT</span>
+            <h3>LRT-2</h3>
+            <p>Light Rail Transit Line 2</p>
+          </div>
+        </div>
+
+        <!-- EDSA CAROUSEL -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/EdsaCarouselBus.jpg?width=800"
+            alt="EDSA Carousel bus in Metro Manila"
+          >
+
+          <div class="transport-info">
+            <span>BUS TRANSIT</span>
+            <h3>EDSA Carousel</h3>
+            <p>EDSA Busway service</p>
+          </div>
+        </div>
+
+        <!-- CITY BUS -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Higer%20Modern%20PUV%20Class%203%202023.jpg?width=800"
+            alt="Modern public utility bus in the Philippines"
+          >
+
+          <div class="transport-info">
+            <span>PUBLIC TRANSPORT</span>
+            <h3>City Bus</h3>
+            <p>Modern public transportation</p>
+          </div>
+        </div>
+
+        <!-- P2P BUS -->
+        <div class="transport-card">
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/2019%20Volvo%20B8RLE%20RRCG%20P2P%20bus%2C%2006-23-2024.jpg?width=800"
+            alt="RRCG P2P bus in Alabang"
+          >
+
+          <div class="transport-info">
+            <span>PREMIUM BUS</span>
+            <h3>P2P Bus</h3>
+            <p>Point-to-point bus services</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+      <div>
+        <span class="eyebrow">ABOUT PINOY COMMUTE</span>
+
+        <h2>
+          Making Everyday Commutes <span>Smarter.</span>
+        </h2>
+      </div>
+
+      <p>
+        Pinoy Commute is a commute planning and fare estimation
+        web application designed to help Filipino commuters
+        understand their possible travel expenses and plan
+        their transportation budget.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-logo">
+      🚍 Pinoy Commute
+    </div>
+
+    <p>Your Smart Philippine Commute Companion.</p>
+
+    <small>
+      © 2026 Pinoy Commute. Fare estimates are for informational purposes only.
+    </small>
+
+  </footer>
+
+</div>
