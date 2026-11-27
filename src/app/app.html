@@ -1,3 +1,4 @@
+```html
 <div class="app-container">
 
   <!-- NAVBAR -->
@@ -54,9 +55,7 @@
         </div>
       </div>
 
-      <!-- HERO PHOTO -->
       <div class="hero-photo-card">
-
         <img
           src="https://commons.wikimedia.org/wiki/Special:FilePath/MRT_Line_3_train_approaching_Magallanes_station.jpg?width=1200"
           alt="MRT-3 train approaching Magallanes Station"
@@ -77,7 +76,6 @@
             Photo: Chlod / Wikimedia Commons (CC BY-SA 4.0)
           </small>
         </div>
-
       </div>
 
     </section>
@@ -122,39 +120,13 @@
         </h2>
 
         <p>
-          Enter your trip details to get an estimated transportation cost.
+          Select your transportation and trip details to estimate your fare.
         </p>
       </div>
 
       <div class="calculator-card">
 
         <div class="form-grid">
-
-          <!-- ORIGIN -->
-          <div class="form-group">
-            <label for="origin">Starting Point</label>
-
-            <input
-              id="origin"
-              type="text"
-              placeholder="Enter your origin"
-              [value]="origin()"
-              (input)="origin.set($any($event.target).value)"
-            >
-          </div>
-
-          <!-- DESTINATION -->
-          <div class="form-group">
-            <label for="destination">Destination</label>
-
-            <input
-              id="destination"
-              type="text"
-              placeholder="Enter your destination"
-              [value]="destination()"
-              (input)="destination.set($any($event.target).value)"
-            >
-          </div>
 
           <!-- TRANSPORTATION -->
           <div class="form-group">
@@ -163,7 +135,16 @@
             <select
               id="transport"
               [value]="transport()"
-              (change)="transport.set($any($event.target).value)"
+              (change)="
+                transport.set($any($event.target).value);
+                origin.set('');
+                destination.set('');
+                fare.set(null);
+                roundTripFare.set(null);
+                weeklyFare.set(null);
+                monthlyFare.set(null);
+                errorMessage.set('')
+              "
             >
               <option value="">Select transportation</option>
               <option value="MRT-3">MRT-3</option>
@@ -174,6 +155,102 @@
               <option value="BGC Bus">BGC Bus</option>
               <option value="P2P Bus">P2P Bus</option>
             </select>
+          </div>
+
+          <!-- ORIGIN -->
+          <div class="form-group">
+            <label for="origin">Starting Point</label>
+
+            @if (transport() === 'MRT-3') {
+              <select
+                id="origin"
+                [value]="origin()"
+                (change)="origin.set($any($event.target).value)"
+              >
+                <option value="">Select starting station</option>
+                @for (station of mrtStations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else if (transport() === 'LRT-1') {
+              <select
+                id="origin"
+                [value]="origin()"
+                (change)="origin.set($any($event.target).value)"
+              >
+                <option value="">Select starting station</option>
+                @for (station of lrt1Stations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else if (transport() === 'LRT-2') {
+              <select
+                id="origin"
+                [value]="origin()"
+                (change)="origin.set($any($event.target).value)"
+              >
+                <option value="">Select starting station</option>
+                @for (station of lrt2Stations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else {
+              <input
+                id="origin"
+                type="text"
+                placeholder="Enter your origin"
+                [value]="origin()"
+                (input)="origin.set($any($event.target).value)"
+              >
+            }
+          </div>
+
+          <!-- DESTINATION -->
+          <div class="form-group">
+            <label for="destination">Destination</label>
+
+            @if (transport() === 'MRT-3') {
+              <select
+                id="destination"
+                [value]="destination()"
+                (change)="destination.set($any($event.target).value)"
+              >
+                <option value="">Select destination station</option>
+                @for (station of mrtStations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else if (transport() === 'LRT-1') {
+              <select
+                id="destination"
+                [value]="destination()"
+                (change)="destination.set($any($event.target).value)"
+              >
+                <option value="">Select destination station</option>
+                @for (station of lrt1Stations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else if (transport() === 'LRT-2') {
+              <select
+                id="destination"
+                [value]="destination()"
+                (change)="destination.set($any($event.target).value)"
+              >
+                <option value="">Select destination station</option>
+                @for (station of lrt2Stations; track station) {
+                  <option [value]="station">{{ station }}</option>
+                }
+              </select>
+            } @else {
+              <input
+                id="destination"
+                type="text"
+                placeholder="Enter your destination"
+                [value]="destination()"
+                (input)="destination.set($any($event.target).value)"
+              >
+            }
           </div>
 
           <!-- PASSENGER TYPE -->
@@ -226,7 +303,8 @@
             </p>
 
             <small>
-              Demonstration fare only. Actual fares may vary.
+              Estimated fare based on the available fare records.
+              Actual fares may vary.
             </small>
 
             <!-- BUDGET BREAKDOWN -->
@@ -263,7 +341,7 @@
         }
 
         <p class="estimate-note">
-          *Fare estimates are for demonstration purposes only.
+          *Some transportation routes are not yet supported by the fare calculator.
         </p>
 
       </div>
@@ -542,3 +620,4 @@
   </footer>
 
 </div>
+```
